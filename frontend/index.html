@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced Stock Market ML Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📈 Advanced Stock Market ML Dashboard</h1>
+        <p class="subtitle">Comprehensive analysis using multiple machine learning algorithms</p>
+        <div class="stats" id="systemStats"></div>
+    </header>
+
+    <div class="controls">
+        <div class="button-group">
+            <button id="generateBtn" onclick="visualize()">📊 Generate Visualizations</button>
+            <button id="compareBtn" onclick="compareModels()">🏆 Compare Models</button>
+            <button id="healthBtn" onclick="checkHealth()">🔍 Check Status</button>
+        </div>
+    </div>
+
+    <!-- Basic Prediction Section -->
+    <div class="predict-section">
+        <h3>🔮 Basic Price Prediction</h3>
+        <div class="predict-box">
+            <div class="input-group">
+                <label for="openPrice">Open Price ($):</label>
+                <input type="number" id="openPrice" placeholder="Enter open price" min="0" step="0.01">
+                <button onclick="predict()">Predict Close Price</button>
+            </div>
+            <div id="prediction" class="prediction-result"></div>
+        </div>
+    </div>
+
+    <!-- Advanced Prediction Section -->
+    <div class="predict-section advanced">
+        <h3>🎯 Advanced Technical Analysis & Prediction</h3>
+        <div class="advanced-inputs">
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="advOpen">Open Price ($):</label>
+                    <input type="number" id="advOpen" placeholder="150.50" min="0" step="0.01" required>
+                </div>
+                <div class="input-group">
+                    <label for="advHigh">High Price ($):</label>
+                    <input type="number" id="advHigh" placeholder="155.00" min="0" step="0.01" required>
+                </div>
+                <div class="input-group">
+                    <label for="advLow">Low Price ($):</label>
+                    <input type="number" id="advLow" placeholder="148.75" min="0" step="0.01" required>
+                </div>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="advVolume">Volume:</label>
+                    <input type="number" id="advVolume" placeholder="1000000" min="0" required>
+                </div>
+                <div class="input-group">
+                    <label for="advMA5">MA-5 (optional):</label>
+                    <input type="number" id="advMA5" placeholder="152.25" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label for="advMA10">MA-10 (optional):</label>
+                    <input type="number" id="advMA10" placeholder="151.80" step="0.01">
+                </div>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="advRSI">RSI (optional):</label>
+                    <input type="number" id="advRSI" placeholder="55.5" min="0" max="100" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="advMACD">MACD (optional):</label>
+                    <input type="number" id="advMACD" placeholder="1.25" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label for="advBBWidth">BB Width (optional):</label>
+                    <input type="number" id="advBBWidth" placeholder="5.25" step="0.01">
+                </div>
+            </div>
+            <div class="button-group">
+                <button onclick="advancedPredict()" class="advanced-btn">🚀 Advanced Prediction</button>
+                <button onclick="fillSampleData()" class="sample-btn">📋 Fill Sample Data</button>
+                <button onclick="clearAdvancedInputs()" class="clear-btn">🗑️ Clear All</button>
+            </div>
+        </div>
+        <div id="advancedPrediction" class="advanced-result"></div>
+    </div>
+
+    <div class="status-section">
+        <div id="status" class="status"></div>
+        <div id="loading" class="loading hidden">🔄 Processing...</div>
+    </div>
+
+    <div class="results-section">
+        <h3>📊 Analysis Results</h3>
+        
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <button class="tab-btn active" onclick="showTab('individual')">Individual Models</button>
+            <button class="tab-btn" onclick="showTab('comparison')">Model Comparison</button>
+        </div>
+
+        <!-- Individual Models Tab -->
+        <div id="individual-tab" class="tab-content active">
+            <div class="grid">
+                <div class="chart-container">
+                    <h4>Linear Regression</h4>
+                    <img id="regressionImg" class="chart-img" alt="Regression analysis">
+                    <div class="chart-status" id="regressionStatus">Not generated</div>
+                    <div class="model-info">
+                        <p><strong>Purpose:</strong> Predict closing price from opening price</p>
+                        <p><strong>Algorithm:</strong> Linear regression with R² scoring</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h4>Classification Analysis</h4>
+                    <img id="classificationImg" class="chart-img" alt="Classification analysis">
+                    <div class="chart-status" id="classificationStatus">Not generated</div>
+                    <div class="model-info">
+                        <p><strong>Purpose:</strong> Predict price direction (up/down)</p>
+                        <p><strong>Algorithm:</strong> Logistic regression with confusion matrix</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h4>Clustering Analysis</h4>
+                    <img id="clusteringImg" class="chart-img" alt="Clustering analysis">
+                    <div class="chart-status" id="clusteringStatus">Not generated</div>
+                    <div class="model-info">
+                        <p><strong>Purpose:</strong> Discover market patterns and groups</p>
+                        <p><strong>Algorithm:</strong> K-means clustering with silhouette analysis</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h4>Ensemble Models</h4>
+                    <img id="ensembleImg" class="chart-img" alt="Ensemble analysis">
+                    <div class="chart-status" id="ensembleStatus">Not generated</div>
+                    <div class="model-info">
+                        <p><strong>Purpose:</strong> Combine multiple algorithms for better accuracy</p>
+                        <p><strong>Algorithm:</strong> Random Forest, Gradient Boosting, XGBoost</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Comparison Tab -->
+        <div id="comparison-tab" class="tab-content">
+            <div class="comparison-container">
+                <div class="chart-container full-width">
+                    <h4>Comprehensive Model Performance Comparison</h4>
+                    <img id="comparisonImg" class="chart-img" alt="Model comparison analysis">
+                    <div class="chart-status" id="comparisonStatus">Not generated</div>
+                    <div class="model-info">
+                        <p><strong>Analysis:</strong> Comprehensive comparison of 7+ machine learning algorithms</p>
+                        <p><strong>Metrics:</strong> Accuracy, Precision, Recall, F1-Score, Cross-validation, ROC-AUC</p>
+                        <p><strong>Features:</strong> Overfitting analysis, complexity vs performance, ranking heatmap</p>
+                    </div>
+                </div>
+                
+                <div class="comparison-stats" id="comparisonStats">
+                    <h4>📈 Performance Summary</h4>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Best Accuracy Model:</span>
+                            <span class="stat-value" id="bestAccuracy">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Most Reliable (CV):</span>
+                            <span class="stat-value" id="bestCV">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Least Overfitting:</span>
+                            <span class="stat-value" id="leastOverfit">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Recommended:</span>
+                            <span class="stat-value recommended" id="recommended">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Built with Flask, scikit-learn, and modern web technologies | For educational purposes</p>
+        <p>Teacher Dashboard: Advanced ML Analysis for Stock Market Prediction</p>
+    </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
